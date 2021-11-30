@@ -258,7 +258,7 @@ The server may choose how to handle `is_cloud_gaming` depending on whether or no
 
 You can utilise GFLBans' implementation of call admin by sending a POST request to `/api/v1/gs/calladmin`.
 
-The calladmin route is rate limited and may only be called once per 10 minutes. Rate limiting is controlled by GFLBans.
+The calladmin route is rate limited to once per 10 minutes by default, but can be overridden to a server's preferred value using the cooldown parameter. Rate limiting is controlled by GFLBans.
 
 The POST sent to GFLBans should look like this:
 
@@ -268,9 +268,12 @@ class ExecuteCallAdmin:
     caller_name: str
     include_other_servers: bool = False
     message: constr(min_length=1, max_length=120)
+    cooldown: PositiveInt = 600  # seconds
+    report_target: Optional[PlayerObjNoIp]
+    report_target_name: Optional[str]
 ```
 
-Most of the parameters should be self-explanatory. The include_other_servers parameter should be true if the server is accepting global bans, but false if the server is ignoring them.
+Most of the parameters should be self-explanatory. The include_other_servers parameter should be true if the server is accepting global bans, but false if the server is ignoring them. Specifying report_target will change the call admin embed into a report embed.
 
 GFLBans will send a reply that looks like this:
 
